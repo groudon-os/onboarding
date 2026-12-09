@@ -245,9 +245,38 @@ function on_key(key, mods)
     end
 end
 
--- Sync hardware summary and live desktop theme/accent/scale at startup
-local info = ui_sys_info()
-if info ~= nil then
+local function apply_dock_ui(val)
+    local enabled = (val ~= nil and val ~= 0)
+    if enabled then
+        dock_intellihide = 1
+        ui_set_checked("sw-dock", true)
+        ui_set_text("dock-pref-desc", "Pelipper glides out of the way when windows overlap it")
+    else
+        dock_intellihide = 0
+        ui_set_checked("sw-dock", false)
+        ui_set_text("dock-pref-desc", "Pelipper always stays visible along the bottom edge")
+    end
+end
+
+local function apply_night_ui(val)
+    local level = val or 0
+    if level < 0 then level = 0 end
+    if level > 100 then level = 100 end
+    night_light = level
+    if level > 0 then
+        ui_set_checked("sw-night", true)
+        ui_set_text("night-pref-desc", "Night Light active — warm color temperature applied")
+    else
+        ui_set_checked("sw-night", false)
+        ui_set_text("night-pref-desc", "Subtle warm color balance for late-night comfort")
+    end
+end
+
+local function sync_appearance_from_desktop()
+    local info = ui_sys_info()
+    if info == nil then
+        return
+    end
     if info.summary ~= nil then
         ui_set_text("sys-readout", tostring(info.summary))
     end
@@ -260,5 +289,22 @@ if info ~= nil then
     if info.scale_q16 ~= nil and info.scale_q16 > 0 then
         apply_scale_ui(scale_q16_to_idx(info.scale_q16))
     end
+    if info.dock_intellihide ~= nil then
+        apply_dock_ui(info.dock_intellihide)
+    end
+    if info.night_light ~= nil then
+        apply_night_ui(info.night_light)
+    end
 end
+
+function on_appearance_changed(theme, accent, scale_q16)
+    sync_appearance_from_desktop()
+end
+
+function on_prefs_changed()
+    sync_appearance_from_desktop()
+end
+
+-- Sync hardware summary and live desktop theme/accent/scale/prefs at startup
+sync_appearance_from_desktop()
 update_chrome()
