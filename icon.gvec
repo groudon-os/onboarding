@@ -2,7 +2,7 @@ gvec 1
 canvas 64 64
 
 // Ground shadow matching elementary OS 8 icon style
-radial g_shadow 32 56.5 22
+radial g_shadow 32 56.5 21
     stop 0 #00000048
     stop 0.65 #00000018
     stop 1 #00000000
@@ -29,9 +29,14 @@ linear g_crest 32 16 32 46
     stop 1 #E2F2FF
 end
 
-// Ground shadow ellipse
+// Ground shadow ellipse (CTM-squashed circle so radial fades to 0% along entire rim)
+push
+translate 32 56.5
+scale 1 0.2
+translate -32 -56.5
 fill @g_shadow
-ellipse 32 56.5 21 4.2
+circle 32 56.5 21
+pop
 
 // Outer Aqua medallion circle with crisp dark border
 fill @g_disc
