@@ -1,0 +1,93 @@
+gvec 1
+canvas 64 64
+
+// Ground shadow matching elementary OS 8 icon style
+radial g_shadow 32 56.5 22
+    stop 0 #00000048
+    stop 0.65 #00000018
+    stop 1 #00000000
+end
+
+// Primary Aqua Blue medallion fill
+linear g_disc 32 5 32 57
+    stop 0 #64BAFF
+    stop 0.55 #3689E6
+    stop 1 #0D52BF
+end
+
+// Subtle top inner glass highlight
+linear g_rim 32 6 32 56
+    stop 0 #FFFFFFB0
+    stop 0.35 #FFFFFF38
+    stop 0.78 #FFFFFF14
+    stop 1 #FFFFFF44
+end
+
+// Luminous crest highlight gradient
+linear g_crest 32 16 32 46
+    stop 0 #FFFFFF
+    stop 1 #E2F2FF
+end
+
+// Ground shadow ellipse
+fill @g_shadow
+ellipse 32 56.5 21 4.2
+
+// Outer Aqua medallion circle with crisp dark border
+fill @g_disc
+stroke #002E9988
+width 1
+circle 32 31 25.5
+
+// Inner elementary 1px top/bottom highlight ring
+fill none
+stroke @g_rim
+width 1
+circle 32 31 24.5
+
+// Subtle inner orbital horizon arc
+fill none
+stroke #FFFFFF34
+width 1.4
+cap round
+path
+    move 15.5 34.5
+    cubic 20.5 25.5 43.5 25.5 48.5 34.5
+end
+
+// Soft shadow beneath Rayquaza rising crest
+fill #002E9940
+stroke none
+path
+    move 32 17.5
+    line 44.5 42.5
+    line 39.2 42.5
+    line 32 28.2
+    line 24.8 42.5
+    line 19.5 42.5
+    close
+end
+
+// Crisp white Rayquaza delta crest
+fill @g_crest
+stroke none
+path
+    move 32 16
+    line 44.5 41
+    line 39.2 41
+    line 32 26.7
+    line 24.8 41
+    line 19.5 41
+    close
+end
+
+// Guiding star diamond nestled in the crest
+fill #FFFFFF
+stroke none
+path
+    move 32 33.5
+    line 36.2 38
+    line 32 42.5
+    line 27.8 38
+    close
+end

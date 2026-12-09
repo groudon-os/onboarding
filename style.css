@@ -1,0 +1,422 @@
+/* Onboarding.app (Welcome) local style overlay
+ * Strictly conforms to docs/spec/15-milotic-uiml-and-css.md (finite v1 scope).
+ */
+
+.wizard-root {
+    display: flex;
+    direction: column;
+    grow: 1;
+}
+
+.wizard-page {
+    display: flex;
+    direction: column;
+    align: center;
+    justify: center;
+    padding: 8pt 36pt 16pt 36pt;
+    gap: 14pt;
+    grow: 1;
+}
+
+.centered {
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 13pt;
+    color: @text-secondary;
+}
+
+.copy-block {
+    display: flex;
+    direction: column;
+    align: center;
+    gap: 4pt;
+}
+
+.between {
+    justify: between;
+}
+
+.grow-col {
+    grow: 1;
+}
+
+/* ---- Page 1 Feature Highlights ---- */
+
+.feature-row {
+    gap: 12pt;
+    margin: 6pt 0pt 0pt 0pt;
+}
+
+.feature-pill {
+    display: flex;
+    direction: column;
+    align: center;
+    justify: center;
+    width: 156pt;
+    padding: 12pt 10pt;
+    gap: 4pt;
+    background: @view-bg;
+    border: 1pt @border-subtle;
+    border-radius: 6pt;
+    inner-highlight: 1pt @inner-highlight;
+    shadow: 0pt 1pt 2pt @shadow-subtle;
+}
+
+.feature-title {
+    font-size: 13pt;
+    font-weight: semibold;
+}
+
+/* ---- Page 2 Style Preview Cards & Aqua Swatches ---- */
+
+.style-cards {
+    gap: 20pt;
+    margin: 4pt 0pt;
+}
+
+.style-card {
+    display: flex;
+    direction: column;
+    align: center;
+    padding: 10pt 10pt 8pt 10pt;
+    gap: 8pt;
+    width: 210pt;
+    background: @view-bg;
+    border: 1pt @border-subtle;
+    border-radius: 8pt;
+    inner-highlight: 1pt @inner-highlight;
+    shadow: 0pt 1pt 3pt @shadow-subtle;
+}
+
+.style-card:hover {
+    border: 1pt @border-strong;
+}
+
+.style-card-active {
+    border: 2pt @accent;
+}
+
+.style-card-active:hover {
+    border: 2pt @accent;
+}
+
+.style-card-title {
+    font-size: 13pt;
+    font-weight: semibold;
+}
+
+.thumb {
+    display: flex;
+    direction: column;
+    justify: between;
+    align: center;
+    width: 186pt;
+    height: 104pt;
+    border-radius: 5pt;
+    overflow: clip;
+    border: 1pt @border-subtle;
+}
+
+.thumb-light {
+    background: linear-gradient(vertical, #7AC0F5, #C7E3FB);
+}
+
+.thumb-dark {
+    background: linear-gradient(vertical, #1B2433, #2B3950);
+}
+
+.thumb-bar {
+    width: 100%;
+    height: 10pt;
+}
+
+.thumb-bar-light {
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.thumb-bar-dark {
+    background: rgba(18, 22, 30, 0.78);
+}
+
+.thumb-win {
+    display: flex;
+    direction: column;
+    width: 124pt;
+    height: 62pt;
+    border-radius: 4pt;
+    overflow: clip;
+    shadow: 0pt 2pt 6pt rgba(0, 0, 0, 0.25);
+}
+
+.thumb-win-light {
+    background: #FAFAFA;
+    border: 1pt rgba(0, 0, 0, 0.16);
+}
+
+.thumb-win-dark {
+    background: #2C2C2C;
+    border: 1pt rgba(255, 255, 255, 0.12);
+}
+
+.thumb-hdr {
+    width: 100%;
+    height: 14pt;
+}
+
+.thumb-hdr-light {
+    background: #EAEAEA;
+    border-bottom: 1pt rgba(0, 0, 0, 0.10);
+}
+
+.thumb-hdr-dark {
+    background: #383838;
+    border-bottom: 1pt rgba(0, 0, 0, 0.30);
+}
+
+.thumb-body {
+    display: flex;
+    direction: column;
+    padding: 8pt;
+    gap: 6pt;
+}
+
+.thumb-line {
+    width: 84pt;
+    height: 6pt;
+    border-radius: 3pt;
+}
+
+.thumb-line-light {
+    background: #D8D8D8;
+}
+
+.thumb-line-dark {
+    background: #4E4E4E;
+}
+
+.thumb-line-short {
+    width: 48pt;
+    height: 6pt;
+    border-radius: 3pt;
+}
+
+.thumb-accent {
+    background: @accent;
+}
+
+.thumb-dock {
+    width: 74pt;
+    height: 10pt;
+    margin: 0pt 0pt 4pt 0pt;
+    border-radius: 4pt;
+}
+
+.thumb-dock-light {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1pt rgba(0, 0, 0, 0.12);
+}
+
+.thumb-dock-dark {
+    background: rgba(34, 34, 34, 0.80);
+    border: 1pt rgba(255, 255, 255, 0.14);
+}
+
+.accent-section {
+    display: flex;
+    direction: column;
+    align: center;
+    gap: 8pt;
+    margin: 4pt 0pt 0pt 0pt;
+}
+
+.swatch-row {
+    gap: 12pt;
+    justify: center;
+}
+
+.swatch {
+    display: flex;
+    align: center;
+    justify: center;
+    width: 28pt;
+    height: 28pt;
+    border-radius: 14pt;
+    border: 1pt rgba(0, 0, 0, 0.28);
+    inner-highlight: 1pt rgba(255, 255, 255, 0.45);
+    shadow: 0pt 1pt 2pt @shadow-subtle;
+}
+
+.swatch:hover {
+    border: 1pt @text-primary;
+}
+
+.swatch-active {
+    border: 2pt @text-primary;
+}
+
+.swatch-dot {
+    width: 8pt;
+    height: 8pt;
+    border-radius: 4pt;
+    background: #FFFFFF;
+}
+
+.swatch-dot-dark {
+    background: #262626;
+}
+
+.swatch-blue {
+    background: #3689E6;
+}
+
+.swatch-purple {
+    background: #A56DE2;
+}
+
+.swatch-pink {
+    background: #DE3E80;
+}
+
+.swatch-red {
+    background: #C6262E;
+}
+
+.swatch-orange {
+    background: #F37329;
+}
+
+.swatch-yellow {
+    background: #F9C440;
+}
+
+.swatch-green {
+    background: #68B723;
+}
+
+.swatch-graphite {
+    background: #485A6C;
+}
+
+/* ---- Page 3 Display & Scale ---- */
+
+.scale-row {
+    gap: 10pt;
+    justify: center;
+}
+
+.scale-btn {
+    min-width: 82pt;
+    min-height: 34pt;
+}
+
+.scale-active {
+    background: @accent-bg;
+    color: @accent-text;
+    border: 1pt @accent;
+    font-weight: semibold;
+}
+
+.preview-card {
+    display: flex;
+    direction: column;
+    width: 460pt;
+    padding: 14pt 16pt;
+    background: @view-bg;
+    border: 1pt @border-subtle;
+    border-radius: 6pt;
+    inner-highlight: 1pt @inner-highlight;
+    shadow: 0pt 1pt 2pt @shadow-subtle;
+}
+
+/* ---- Page 4 Apps & Ergonomics ---- */
+
+.prefs-card {
+    display: flex;
+    direction: column;
+    width: 472pt;
+    padding: 14pt 16pt;
+    gap: 10pt;
+    background: @view-bg;
+    border: 1pt @border-subtle;
+    border-radius: 6pt;
+    inner-highlight: 1pt @inner-highlight;
+    shadow: 0pt 1pt 2pt @shadow-subtle;
+}
+
+/* ---- Page 5 You're All Set ---- */
+
+.done-medallion {
+    display: flex;
+    align: center;
+    justify: center;
+    width: 72pt;
+    height: 72pt;
+    border-radius: 36pt;
+    background: @accent;
+    color: #FFFFFF;
+    border: 1pt @accent-700;
+    inner-highlight: 1pt rgba(255, 255, 255, 0.45);
+    shadow: 0pt 2pt 8pt @shadow-subtle;
+}
+
+.quick-row {
+    gap: 12pt;
+    margin: 6pt 0pt 0pt 0pt;
+}
+
+.quick-btn {
+    min-height: 34pt;
+    padding: 6pt 14pt;
+}
+
+/* ---- Persistent Bottom Action Bar ---- */
+
+.action-bar {
+    display: flex;
+    direction: row;
+    align: center;
+    justify: between;
+    height: 62pt;
+    min-height: 62pt;
+    padding: 0pt 20pt;
+    border-top: 1pt @border-subtle;
+    background: @window-bg;
+}
+
+.bar-side-left {
+    display: flex;
+    direction: row;
+    align: center;
+    justify: start;
+    min-width: 112pt;
+}
+
+.bar-side-right {
+    display: flex;
+    direction: row;
+    align: center;
+    justify: end;
+    min-width: 112pt;
+}
+
+.dot-row {
+    gap: 8pt;
+    justify: center;
+    align: center;
+}
+
+.dot {
+    width: 6pt;
+    height: 6pt;
+    border-radius: 3pt;
+    background: @border-strong;
+}
+
+.dot-active {
+    width: 16pt;
+    height: 6pt;
+    border-radius: 3pt;
+    background: @accent;
+}

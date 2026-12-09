@@ -1,0 +1,197 @@
+<window title="Welcome" width="640" height="500" resizable="false">
+    <header-bar class="flat">
+        <box slot="center"/>
+    </header-bar>
+
+    <overlay>
+        <box class="wizard-root">
+            <stack id="wizard-stack" active="page-1">
+                <!-- Page 1: Welcome to Groudon OS -->
+                <box id="page-1" class="wizard-page">
+                    <vector src="icon.gvec" width="84" height="84"/>
+                    <label class="title-1 centered">Welcome to Groudon OS</label>
+                    <box class="copy-block">
+                        <label class="subtitle centered">A calm, fast desktop running on the Rayquaza compositor.</label>
+                        <label class="subtitle centered">Let&apos;s tailor your style, display scale, and dock in a few quick steps.</label>
+                    </box>
+                    <box class="row feature-row">
+                        <box class="feature-pill">
+                            <icon name="preferences-desktop" size="24"/>
+                            <label class="feature-title centered">Wingull</label>
+                            <label class="caption centered">Dynamic top bar</label>
+                        </box>
+                        <box class="feature-pill">
+                            <icon name="multitasking-view" size="24"/>
+                            <label class="feature-title centered">Pelipper</label>
+                            <label class="caption centered">Floating dock</label>
+                        </box>
+                        <box class="feature-pill">
+                            <icon name="system-software-install" size="24"/>
+                            <label class="feature-title centered">.app Bundles</label>
+                            <label class="caption centered">Isolated jobs</label>
+                        </box>
+                    </box>
+                </box>
+
+                <!-- Page 2: Look & Style -->
+                <box id="page-2" class="wizard-page">
+                    <label class="title-1 centered">Look &amp; Style</label>
+                    <label class="subtitle centered">Choose a light or dark appearance and pick an Aqua accent color.</label>
+
+                    <box class="row style-cards">
+                        <box id="card-light" class="style-card style-card-active clickable" on-click="on_style_light">
+                            <box class="thumb thumb-light">
+                                <box class="thumb-bar thumb-bar-light"/>
+                                <box class="thumb-win thumb-win-light">
+                                    <box class="thumb-hdr thumb-hdr-light"/>
+                                    <box class="thumb-body">
+                                        <box class="thumb-line thumb-line-light"/>
+                                        <box class="thumb-line-short thumb-accent"/>
+                                    </box>
+                                </box>
+                                <box class="thumb-dock thumb-dock-light"/>
+                            </box>
+                            <label class="style-card-title centered">Default</label>
+                        </box>
+
+                        <box id="card-dark" class="style-card clickable" on-click="on_style_dark">
+                            <box class="thumb thumb-dark">
+                                <box class="thumb-bar thumb-bar-dark"/>
+                                <box class="thumb-win thumb-win-dark">
+                                    <box class="thumb-hdr thumb-hdr-dark"/>
+                                    <box class="thumb-body">
+                                        <box class="thumb-line thumb-line-dark"/>
+                                        <box class="thumb-line-short thumb-accent"/>
+                                    </box>
+                                </box>
+                                <box class="thumb-dock thumb-dock-dark"/>
+                            </box>
+                            <label class="style-card-title centered">Dark</label>
+                        </box>
+                    </box>
+
+                    <box class="accent-section">
+                        <box class="row swatch-row">
+                            <box id="accent-0" class="swatch swatch-blue swatch-active clickable" tooltip="Blue" on-click="on_accent_0">
+                                <box id="accent-dot-0" class="swatch-dot"/>
+                            </box>
+                            <box id="accent-1" class="swatch swatch-purple clickable" tooltip="Purple" on-click="on_accent_1">
+                                <box id="accent-dot-1" class="swatch-dot hidden"/>
+                            </box>
+                            <box id="accent-2" class="swatch swatch-pink clickable" tooltip="Pink" on-click="on_accent_2">
+                                <box id="accent-dot-2" class="swatch-dot hidden"/>
+                            </box>
+                            <box id="accent-3" class="swatch swatch-red clickable" tooltip="Red" on-click="on_accent_3">
+                                <box id="accent-dot-3" class="swatch-dot hidden"/>
+                            </box>
+                            <box id="accent-4" class="swatch swatch-orange clickable" tooltip="Orange" on-click="on_accent_4">
+                                <box id="accent-dot-4" class="swatch-dot hidden"/>
+                            </box>
+                            <box id="accent-5" class="swatch swatch-yellow clickable" tooltip="Yellow" on-click="on_accent_5">
+                                <box id="accent-dot-5" class="swatch-dot swatch-dot-dark hidden"/>
+                            </box>
+                            <box id="accent-6" class="swatch swatch-green clickable" tooltip="Green" on-click="on_accent_6">
+                                <box id="accent-dot-6" class="swatch-dot hidden"/>
+                            </box>
+                            <box id="accent-7" class="swatch swatch-graphite clickable" tooltip="Graphite" on-click="on_accent_7">
+                                <box id="accent-dot-7" class="swatch-dot hidden"/>
+                            </box>
+                        </box>
+                        <label id="accent-readout" class="caption centered">Accent Color: Blue</label>
+                    </box>
+                </box>
+
+                <!-- Page 3: Display & Scale -->
+                <box id="page-3" class="wizard-page">
+                    <icon name="preferences-desktop-display" size="56"/>
+                    <label class="title-1 centered">Display &amp; Scale</label>
+                    <label id="sys-readout" class="subtitle centered">Live Q16.16 pixel-snapped Retina scaling across every window.</label>
+
+                    <box class="row scale-row">
+                        <button id="scale-0" class="scale-btn scale-active" on-click="on_scale_100">100%</button>
+                        <button id="scale-1" class="scale-btn" on-click="on_scale_125">125%</button>
+                        <button id="scale-2" class="scale-btn" on-click="on_scale_150">150%</button>
+                        <button id="scale-3" class="scale-btn" on-click="on_scale_200">200%</button>
+                    </box>
+
+                    <box class="preview-card">
+                        <box class="row spaced">
+                            <icon name="applications-system" size="28"/>
+                            <box class="tight grow-col">
+                                <label class="title-3">Crisp Retina Typography</label>
+                                <label id="scale-preview-lbl" class="caption">Active scale: 100% (1.0x) — Inter &amp; GVEC v1 vectors</label>
+                            </box>
+                            <label id="scale-badge" class="badge">1.0x</label>
+                        </box>
+                    </box>
+                </box>
+
+                <!-- Page 4: Apps & Ergonomics -->
+                <box id="page-4" class="wizard-page">
+                    <icon name="system-software-install" size="56"/>
+                    <label class="title-1 centered">Apps &amp; Ergonomics</label>
+                    <box class="copy-block">
+                        <label class="subtitle centered">Drop any .app bundle into /apps/ to install, or drag onto Pelipper to pin.</label>
+                        <label class="subtitle centered">Every app runs in an isolated Job with explicit least-privilege permissions.</label>
+                    </box>
+
+                    <box class="prefs-card">
+                        <box class="row between">
+                            <box class="tight grow-col">
+                                <label class="title-3">Auto-hide Dock on Maximize</label>
+                                <label id="dock-pref-desc" class="caption">Pelipper glides out of the way when windows overlap it</label>
+                            </box>
+                            <switch id="sw-dock" checked="true" on-toggle="on_toggle_dock"/>
+                        </box>
+                        <box class="separator"/>
+                        <box class="row between">
+                            <box class="tight grow-col">
+                                <label class="title-3">Night Light</label>
+                                <label id="night-pref-desc" class="caption">Subtle warm color balance for late-night comfort</label>
+                            </box>
+                            <switch id="sw-night" on-toggle="on_toggle_night"/>
+                        </box>
+                    </box>
+                </box>
+
+                <!-- Page 5: You're All Set -->
+                <box id="page-5" class="wizard-page">
+                    <box class="done-medallion">
+                        <icon name="object-select-symbolic" size="36"/>
+                    </box>
+                    <label class="title-1 centered">You&apos;re All Set</label>
+                    <box class="copy-block">
+                        <label class="subtitle centered">Your preferences are saved to /settings/desktop.toml.</label>
+                        <label class="subtitle centered">You can revisit these options anytime in System Settings.</label>
+                    </box>
+
+                    <box class="row quick-row">
+                        <button id="btn-launch-settings" class="quick-btn" icon="preferences-system-symbolic" on-click="on_open_settings">Open System Settings</button>
+                        <button id="btn-launch-showcase" class="quick-btn" icon="view-grid-symbolic" on-click="on_open_showcase">Explore Showcase</button>
+                    </box>
+                </box>
+            </stack>
+
+            <!-- Persistent Bottom Action Bar -->
+            <box class="action-bar">
+                <box class="bar-side-left">
+                    <button id="btn-skip" on-click="on_skip_all">Skip All</button>
+                    <button id="btn-prev" class="hidden" on-click="on_prev">Previous</button>
+                </box>
+
+                <box class="row dot-row">
+                    <box id="dot-1" class="dot dot-active clickable" on-click="on_dot_1"/>
+                    <box id="dot-2" class="dot clickable" on-click="on_dot_2"/>
+                    <box id="dot-3" class="dot clickable" on-click="on_dot_3"/>
+                    <box id="dot-4" class="dot clickable" on-click="on_dot_4"/>
+                    <box id="dot-5" class="dot clickable" on-click="on_dot_5"/>
+                </box>
+
+                <box class="bar-side-right">
+                    <button id="btn-next" class="suggested" on-click="on_next">Next</button>
+                    <button id="btn-finish" class="suggested hidden" on-click="on_get_started">Get Started</button>
+                </box>
+            </box>
+        </box>
+    </overlay>
+</window>
