@@ -311,13 +311,13 @@ end
 -- Page 5: Quick launch handlers
 function on_open_settings()
     ui_set_prefs(night_light, -1, dock_intellihide, 1, -1, -1)
-    ui_launch_app("/apps/Settings.app")
+    ui_launch_app("/Applications/Settings.app")
     ui_close()
 end
 
 function on_open_showcase()
     ui_set_prefs(night_light, -1, dock_intellihide, 1, -1, -1)
-    ui_launch_app("/apps/Showcase.app")
+    ui_launch_app("/Applications/Showcase.app")
     ui_close()
 end
 

@@ -203,7 +203,7 @@
                     <icon name="system-software-install" size="64"/>
                     <label class="title-1 centered">Apps &amp; Ergonomics</label>
                     <box class="copy-block">
-                        <label class="subtitle centered">Drop any .app bundle into /apps/ to install, or drag onto Pelipper to pin.</label>
+                        <label class="subtitle centered">Drop any .app bundle into /Applications/ to install, or drag onto Pelipper to pin.</label>
                         <label class="subtitle centered">Every app runs in an isolated Job with explicit least-privilege permissions.</label>
                     </box>
 
@@ -233,7 +233,7 @@
                     </box>
                     <box class="copy-block">
                         <label class="title-1 centered">Ready to Go</label>
-                        <label class="subtitle centered">Preferences saved to /settings/desktop.toml.</label>
+                        <label class="subtitle centered">Preferences saved to /Settings/desktop.toml.</label>
                         <label class="subtitle centered">Revisit them anytime in System Settings:</label>
                     </box>
 
