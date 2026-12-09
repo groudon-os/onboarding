@@ -156,7 +156,7 @@
 
                 <!-- Page 5: You're All Set -->
                 <box id="page-5" class="wizard-page">
-                    <box class="done-medallion">
+                    <box id="done-medallion" class="done-medallion">
                         <icon name="object-select-symbolic" size="36"/>
                     </box>
                     <label class="title-1 centered">You&apos;re All Set</label>

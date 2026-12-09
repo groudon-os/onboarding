@@ -60,7 +60,22 @@ local function goto_page(p)
     end
 end
 
-local function select_theme(t)
+local function scale_q16_to_idx(q16)
+    if q16 == nil or q16 <= 0 then
+        return 0
+    end
+    if q16 < 73728 then
+        return 0
+    elseif q16 < 90112 then
+        return 1
+    elseif q16 < 114688 then
+        return 2
+    end
+    return 3
+end
+
+local function apply_theme_ui(t)
+    if t ~= 1 then t = 0 end
     current_theme = t
     if t == 1 then
         ui_remove_class("card-light", "style-card-active")
@@ -69,28 +84,61 @@ local function select_theme(t)
         ui_remove_class("card-dark", "style-card-active")
         ui_add_class("card-light", "style-card-active")
     end
-    ui_set_appearance(t, -1, 0)
 end
 
-local function select_accent(idx)
-    ui_remove_class("accent-" .. tostring(current_accent), "swatch-active")
-    ui_add_class("accent-dot-" .. tostring(current_accent), "hidden")
+local function apply_accent_ui(idx)
+    if idx == nil or idx < 0 or idx > 7 then
+        idx = 0
+    end
+    for i = 0, 7 do
+        if i == idx then
+            ui_add_class("accent-" .. tostring(i), "swatch-active")
+            ui_remove_class("accent-dot-" .. tostring(i), "hidden")
+        else
+            ui_remove_class("accent-" .. tostring(i), "swatch-active")
+            ui_add_class("accent-dot-" .. tostring(i), "hidden")
+        end
+    end
     current_accent = idx
-    ui_add_class("accent-" .. tostring(current_accent), "swatch-active")
-    ui_remove_class("accent-dot-" .. tostring(current_accent), "hidden")
-    ui_set_text("accent-readout", "Accent Color: " .. accent_names[idx + 1])
-    ui_set_appearance(-1, idx, 0)
+    ui_set_text("accent-readout", "Accent Color: " .. (accent_names[idx + 1] or "Blue"))
+    if idx == 5 then
+        ui_add_class("done-medallion", "done-medallion-dark")
+    else
+        ui_remove_class("done-medallion", "done-medallion-dark")
+    end
 end
 
-local function select_scale(idx)
-    ui_remove_class("scale-" .. tostring(current_scale_idx), "scale-active")
+local function apply_scale_ui(idx)
+    if idx == nil or idx < 0 or idx > 3 then
+        idx = 0
+    end
+    for i = 0, 3 do
+        if i == idx then
+            ui_add_class("scale-" .. tostring(i), "scale-active")
+        else
+            ui_remove_class("scale-" .. tostring(i), "scale-active")
+        end
+    end
     current_scale_idx = idx
-    ui_add_class("scale-" .. tostring(current_scale_idx), "scale-active")
-    local q16 = scale_q16_vals[idx + 1] or 65536
     local lbl = scale_labels[idx + 1] or "100% (1.0x)"
     local bdg = scale_badges[idx + 1] or "1.0x"
     ui_set_text("scale-preview-lbl", "Active scale: " .. lbl .. " — Inter & GVEC v1 vectors")
     ui_set_text("scale-badge", bdg)
+end
+
+local function select_theme(t)
+    apply_theme_ui(t)
+    ui_set_appearance(current_theme, -1, 0)
+end
+
+local function select_accent(idx)
+    apply_accent_ui(idx)
+    ui_set_appearance(-1, current_accent, 0)
+end
+
+local function select_scale(idx)
+    apply_scale_ui(idx)
+    local q16 = scale_q16_vals[current_scale_idx + 1] or 65536
     ui_set_appearance(-1, -1, q16)
 end
 
@@ -197,9 +245,20 @@ function on_key(key, mods)
     end
 end
 
--- Populate hardware summary on Page 3 at startup
+-- Sync hardware summary and live desktop theme/accent/scale at startup
 local info = ui_sys_info()
-if info ~= nil and info.summary ~= nil then
-    ui_set_text("sys-readout", tostring(info.summary))
+if info ~= nil then
+    if info.summary ~= nil then
+        ui_set_text("sys-readout", tostring(info.summary))
+    end
+    if info.theme ~= nil then
+        apply_theme_ui(info.theme)
+    end
+    if info.accent ~= nil then
+        apply_accent_ui(info.accent)
+    end
+    if info.scale_q16 ~= nil and info.scale_q16 > 0 then
+        apply_scale_ui(scale_q16_to_idx(info.scale_q16))
+    end
 end
 update_chrome()

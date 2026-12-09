@@ -361,6 +361,11 @@
     shadow: 0pt 2pt 8pt @shadow-subtle;
 }
 
+.done-medallion.done-medallion-dark {
+    color: #262626;
+    inner-highlight: 1pt rgba(255, 255, 255, 0.55);
+}
+
 .quick-row {
     gap: 12pt;
     margin: 6pt 0pt 0pt 0pt;
