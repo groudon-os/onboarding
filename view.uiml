@@ -199,12 +199,25 @@
                 </box>
 
                 <!-- Page 4: Apps & Ergonomics -->
-                <box id="page-4" class="wizard-page">
-                    <icon name="system-software-install" size="64"/>
+                <box id="page-4" class="wizard-page wizard-page-ergo">
+                    <icon name="system-software-install" size="48"/>
                     <label class="title-1 centered">Apps &amp; Ergonomics</label>
                     <box class="copy-block">
                         <label class="subtitle centered">Drop any .app bundle into /Applications/ to install, or drag onto Pelipper to pin.</label>
                         <label class="subtitle centered">Every app runs in an isolated Job with explicit least-privilege permissions.</label>
+                    </box>
+
+                    <box class="night-banner">
+                        <box class="night-sun-medallion">
+                            <icon name="weather-clear-night-symbolic" size="22"/>
+                        </box>
+                        <box class="tight grow-col">
+                            <label class="night-banner-title">Warm Sunset Color Balance</label>
+                            <label class="night-banner-sub">Gently shifts display warmth from 6500K daylight to 4200K evening comfort</label>
+                        </box>
+                        <box class="night-temp-pill">
+                            <label class="night-temp-text">4200K</label>
+                        </box>
                     </box>
 
                     <box class="prefs-card">

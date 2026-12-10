@@ -548,6 +548,68 @@ header-bar.flat {
 
 /* ---- Page 4 Apps & Ergonomics ---- */
 
+.wizard-page-ergo {
+    padding: 8pt 36pt 10pt 36pt;
+    gap: 10pt;
+}
+
+.night-banner {
+    display: flex;
+    direction: row;
+    align: center;
+    width: 472pt;
+    padding: 10pt 14pt;
+    gap: 12pt;
+    border-radius: 8pt;
+    background: linear-gradient(horizontal, #2C2540, #C95B2B);
+    border: 1pt rgba(243, 115, 41, 0.45);
+    inner-highlight: 1pt rgba(255, 225, 175, 0.28);
+    shadow: 0pt 2pt 8pt rgba(243, 115, 41, 0.18), 0pt 1pt 2pt @shadow-subtle;
+}
+
+.night-sun-medallion {
+    display: flex;
+    align: center;
+    justify: center;
+    width: 40pt;
+    height: 40pt;
+    shrink: 0;
+    border-radius: 20pt;
+    background: linear-gradient(vertical, #FFE16B, #F37329);
+    color: #FFFFFF;
+    border: 1pt rgba(166, 33, 0, 0.35);
+    inner-highlight: 1pt rgba(255, 255, 255, 0.45);
+    shadow: 0pt 2pt 6pt rgba(243, 115, 41, 0.38);
+}
+
+.night-banner-title {
+    font-size: 13pt;
+    font-weight: semibold;
+    color: #FFF8EE;
+}
+
+.night-banner-sub {
+    font-size: 11pt;
+    color: rgba(255, 244, 228, 0.86);
+}
+
+.night-temp-pill {
+    display: flex;
+    align: center;
+    justify: center;
+    padding: 3pt 8pt;
+    shrink: 0;
+    border-radius: 10pt;
+    background: rgba(24, 18, 36, 0.38);
+    border: 1pt rgba(255, 225, 175, 0.32);
+}
+
+.night-temp-text {
+    font-size: 11pt;
+    font-weight: semibold;
+    color: #FFE8C2;
+}
+
 .prefs-card {
     display: flex;
     direction: column;
